@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍴 Delicious Restaurant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+body{background:#fff;
+  color:#333;
+}
+
+/* ===== NAVBAR ===== */
+nav{display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  background:#fff;
+  position:sticky;
+  top:0;z-index:100;
+  box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+nav .logo{font-size:24px;
+  font-weight:600;
+  color:#e67e22;
+}
+nav ul{list-style:none;
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+nav ul li a{text-decoration:none;color:#333;font-weight:500;display:flex;align-items:center;gap:5px;transition:0.3s;}
+nav ul li a:hover{color:#e67e22;
+}
+nav ul li .btn{background:#e67e22;
+  color:#fff;
+  padding:8px 20px;
+  border-radius:5px;
+  transition:0.3s;
+}
+nav ul li .btn:hover{
+  background:#cf6c15;
+}
+.hamburger{display:none;
+  flex-direction:column;
+  cursor:pointer;gap:5px;
+}
+.hamburger div{
+  width:25px;
+  height:3px;
+  background:#333;
+}
+
+/* ===== HERO ===== */
+.hero{background:url(image2.jpg) center/cover no-repeat;height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+}
+.hero h1{
+  font-size:48px;
+  margin-bottom:10px;
+  text-shadow:1px 1px 10px rgba(0,0,0,0.7);
+}
+.hero p{font-size:20px;
+  margin-bottom:20px;
+  text-shadow:1px 1px 8px rgba(0,0,0,0.7);
+}
+.hero .btn{
+  background:#e67e22;
+  color:#fff;
+  padding:10px 25px;
+  border-radius:5px;
+  text-decoration:none;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  display:inline-block;
+}
+.hero .btn:hover{background:#cf6c15;
+}
+
+/* ===== ABOUT ===== */
+.about{padding:80px 50px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:50px;
+  background:#fdfdfd;
+}
+.about .about-text{
+  flex:1;
+  min-width:300px;
+}
+.about .about-text h2{
+  font-size:32px;
+  margin-bottom:20px;
+}
+.about .about-text p{
+  margin-bottom:20px;
+  line-height:1.6;
+}
+.about .about-text .btn{
+  display:inline-block;
+  margin-top:10px;
+  background:#e67e22;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:5px;
+  text-decoration:none;
+}
+.about .about-text .btn:hover{background:#cf6c15;
+}
+.about .about-image{
+  flex:1;min-width:300px;
+}
+.about img{
+  width:100%;
+  border-radius:10px;
+  height:300px;object-fit:cover;
+}
+
+/* ===== FEATURED DISHES ===== */
+.featured-dishes{padding:80px 50px;
+  background:#f5f5f5;
+  text-align:center;
+}
+.featured-dishes h2{
+  font-size:32px;
+  margin-bottom:30px;
+}
+.dish-cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+  justify-content:center;
+}
+.dish-card{background:#fff;
+  border-radius:10px;
+  padding:20px;
+  width:250px;
+  transition:0.3s;text-align:center;
+}
+.dish-card img{
+  width:100%;
+  border-radius:10px;
+  height:200px;
+  object-fit:cover;margin-bottom:15px;
+}
+.dish-card h3{
+  margin-bottom:10px;
+}
+.dish-card p{
+  font-weight:600;
+  color:#e67e22;
+}
+.dish-card:hover{transform:translateY(-10px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+.featured-dishes .btn{margin-top:20px;
+  display:inline-block;
+  background:#3498db;
+  color:#fff;
+  padding:10px 25px;
+  border-radius:5px;
+  text-decoration:none;
+}
+.featured-dishes .btn:hover{
+  background:#2980b9;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{padding:80px 50px;
+  text-align:center;
+}
+.testimonials h2{
+  font-size:32px;
+  margin-bottom:30px;
+}
+.testimonial-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:30px;
+  scroll-snap-type:x mandatory;
+  padding:20px 0;
+}
+.testimonial{
+  flex:0 0 300px;
+  background:#fff;padding:30px;
+  border-radius:10px;
+  scroll-snap-align:start;box-shadow:0 5px 15px rgba(0,0,0,0.1);position:relative;
+}
+.testimonial::before{content:"\f10d";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;top:-15px;left:10px;color:#e67e22;font-size:24px;}
+
+footer{
+  background:#333;
+  color:#fff;padding:40px 50px;
+  text-align:center;
+}
+footer a{color:#e67e22;text-decoration:none;margin:0 5px;
+}
+footer a:hover{color:#fff;
+}
+
+
+@media(max-width:768px){
+  nav ul{display:none;
+    flex-direction:column;
+    gap:15px;
+    background:#fff;
+    position:absolute;top:70px;
+    right:0;padding:20px;border-radius:5px;box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  }
+  nav ul.active{display:flex;
+  }
+  .hamburger{display:flex;
+  }
+  .about{flex-direction:column;
+  }
+  .dish-cards{flex-direction:column;align-items:center;
+  }
+  .hero h1{font-size:32px;
+  }
+  .hero p{font-size:16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">🍴 Delicious</div>
+<ul>
+<li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+<li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+<li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+<li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+<li><a href="reservation.html" class="btn"><i class="fas fa-calendar-check"></i> Reserve</a></li>
+</ul>
+<div class="hamburger"><div></div><div></div><div></div></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<h1>Deliciousness Delivered</h1>
+<p>Experience the taste of our finest dishes</p>
+<a href="menu.html" class="btn"><i class="fas fa-utensils"></i> Order Now</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+<div class="about-text">
+<h2>About Us</h2>
+<p>We are passionate about serving the freshest and tastiest food. Come and enjoy a delightful dining experience in a warm and cozy atmosphere. Our chefs craft every dish with love and dedication!</p>
+<a href="reservation.html" class="btn"><i class="fas fa-calendar-check"></i> Reserve a Table</a>
+</div>
+<div class="about-image">
+<img src=image3.jpg>
+</div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="featured-dishes">
+<h2>Our Popular Dishes</h2>
+<div class="dish-cards">
+<div class="dish-card"><img src=image4.jpg alt="Grilled Chicken"><h3>Grilled Chicken</h3><p>$12.99</p></div>
+<div class="dish-card"><img src=image5.jfif alt="Cheese Burger"><h3>Cheese Burger</h3><p>$10.50</p></div>
+<div class="dish-card"><img src=image8.png alt="Veggie Pizza"><h3>Veggie Pizza</h3><p>$14.00</p></div>
+</div>
+<a href="menu.html" class="btn"><i class="fas fa-eye"></i> View Full Menu</a>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+<h2>What Our Customers Say</h2>
+<div class="testimonial-slider">
+<div class="testimonial">"Amazing food and quick service!" - Sarah</div>
+<div class="testimonial">"Best restaurant in town!" - Ahmed</div>
+<div class="testimonial">"Highly recommend their dishes." - Maria</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>📍 123 Food Street, Your City</p>
+<p>📞 +123 456 7890</p>
+<p>✉️ contact@delicious.com</p>
+<div class="socials">
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+</div>
+</footer>
+
+<script>
+const hamburger=document.querySelector('.hamburger');const navLinks=document.querySelector('nav ul');hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+const slider=document.querySelector('.testimonial-slider');let isDown=false,startX,scrollLeft;slider.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-slider.offsetLeft;scrollLeft=slider.scrollLeft;});slider.addEventListener('mouseup',()=>{isDown=false;});slider.addEventListener('mouseleave',()=>{isDown=false;});slider.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-slider.offsetLeft;const walk=(x-startX)*2;slider.scrollLeft=scrollLeft-walk;});
+</script>
+</body>
+</html>

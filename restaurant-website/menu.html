@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍴 Delicious Restaurant - Menu</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== GENERAL STYLES ===== */
+*{margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{background:#fff;
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* ===== NAVBAR ===== */
+nav{display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:#fff;
+    position:sticky;
+    top:0;z-index:100;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+nav .logo{font-size:24px;
+    font-weight:600;
+    color:#e67e22;
+}
+nav ul{list-style:none;
+    display:flex;gap:25px;align-items:center;
+}
+nav ul li a{text-decoration:none;
+    color:#333;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:5px;transition:0.3s;
+}
+nav ul li a:hover{color:#e67e22;
+}
+nav ul li .btn{background:#e67e22;
+    color:#fff;padding:8px 20px;
+    border-radius:5px;transition:0.3s;
+}
+nav ul li .btn:hover{background:#cf6c15;
+}
+.hamburger{display:none;
+    flex-direction:column;
+    cursor:pointer;gap:5px;
+}
+.hamburger div{width:25px;
+    height:3px;background:#333;
+}
+
+/* ===== HERO ===== */
+.menu-hero{background:url(image59.jpg) center/cover no-repeat;height:80vh;display:flex;align-items:center;justify-content:center;color:#fff;}
+.menu-hero h1{font-size:40px;
+    text-shadow:1px 1px 10px rgba(0,0,0,0.7);
+}
+
+/* ===== CATEGORY BUTTONS ===== */
+.categories{display:flex;
+    flex-wrap:wrap;gap:10px;
+    justify-content:center;
+    padding:30px 20px;
+    background:#f5f5f5;
+}
+.categories button{padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:#ccc;
+    color:#333;font-weight:500;cursor:pointer;
+    transition:0.3s;
+}
+.categories button.active, .categories button:hover{background:#e67e22;color:#fff;
+}
+
+/* ===== DISH GRID ===== */
+.dish-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 40px 50px;
+    min-height: 400px;
+}
+.dish-card{background:#fff;
+    border:1px solid #eee;
+    border-radius:10px;
+    padding:20px;text-align:center;
+    transition:0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+.dish-card img{width:100%;
+    border-radius:10px;
+    height:250px;object-fit:cover;margin-bottom:15px;
+}
+.dish-card h3{font-size:1.1rem;margin-bottom:5px;}
+.dish-card p{font-weight:600;color:#e67e22;margin-bottom:10px;
+}
+
+/* Qty & Add Button */
+.quantity{display:flex;
+    justify-content:center;
+    align-items:center;gap:10px;margin-bottom:10px;
+}
+.quantity button{padding:5px 12px;
+    background:#f0f0f0;
+    border:none;border-radius:5px;
+    cursor:pointer;font-weight:bold;transition:0.3s;
+}
+.quantity button:hover{background:#e67e22;color:#fff;
+}
+.add-cart{padding:10px;
+    background:#e67e22;color:#fff;border:none;
+    border-radius:5px;cursor:pointer;width:100%;font-weight:600;transition:0.3s;
+}
+.add-cart:hover{background:#cf6c15;
+}
+
+/* ===== SIDE CART PANEL ===== */
+.cart-panel{position:fixed;
+    right:-400px;top:0;
+    width:380px;height:100%;
+    background:#fff;
+    box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+    transition:0.4s;z-index:200;
+    padding:20px;display:flex;flex-direction:column;
+}
+.cart-panel.open{right:0;}
+.cart-panel h2{color:#e67e22;
+    border-bottom:2px solid #f5f5f5;
+    padding-bottom:10px;
+    margin-bottom:20px;
+}
+#cartItems{flex-grow:1;overflow-y:auto;
+}
+.cart-total{font-size:1.2rem;
+    font-weight:700;padding:20px 0;
+    border-top:2px solid #eee;text-align:center;
+}
+.close-cart {position:absolute;
+    top:20px;right:20px;cursor:pointer;font-size:1.5rem;
+}
+
+/* ===== FOOTER ===== */
+footer{background:#333;
+    color:#fff;padding:40px 50px;text-align:center;
+}
+footer .socials a{color:#e67e22;
+    font-size:20px;margin:0 10px;
+}
+footer .socials a:hover{color:#fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{display:none;
+   flex-direction:column;
+    gap:15px; background:#fff;
+     position:absolute; top:70px;
+      right:0; padding:20px;
+       border-radius:5px; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+   }
+  nav ul.active{display:flex;
+  }
+  .hamburger{display:flex;}
+  .about-page{flex-direction:column; text-align:center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🍴 Delicious</div>
+    <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="Menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+        <li><a href="About.html"><i class="fas fa-info-circle"></i> About</a></li>
+        <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li><a href="reservation.html" class="btn"><i class="fas fa-calendar-check"></i> Reserve</a></li>
+    </ul>
+    <div class="hamburger"><div></div><div></div><div></div></div>
+</nav>
+
+<!-- HERO -->
+<section class="menu-hero">
+    <h1>Our Special Menu</h1>
+</section>
+
+<!-- CATEGORY BUTTONS -->
+<section class="categories" id="categoryTabs">
+    <button class="active" onclick="showCategory('pizza', this)">Pizza</button>
+    <button onclick="showCategory('burger', this)">Burger</button>
+    <button onclick="showCategory('pasta', this)">Pasta</button>
+    <button onclick="showCategory('dessert', this)">Dessert</button>
+    <button onclick="showCategory('drinks', this)">Drinks</button>
+    <button onclick="showCategory('salad', this)">Salad</button>
+    <button onclick="showCategory('seafood', this)">Seafood</button>
+    <button onclick="showCategory('appetizer', this)">Appetizer</button>
+    <button onclick="showCategory('special', this)">Special</button>
+    <button onclick="showCategory('combo', this)">Combo</button>
+</section>
+
+<!-- DISHES DISPLAY -->
+<section class="dish-container" id="menuDisplay"></section>
+
+<!-- SIDE CART -->
+<div class="cart-panel" id="cartPanel">
+    <span class="close-cart" onclick="toggleCart()">&times;</span>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+    <button class="add-cart" style="background:#27ae60;">Checkout Now</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>📍 123 Food Street, Your City</p>
+    <p>📞 +123 456 7890</p>
+    <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+
+<script>
+// Hamburger toggle
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('nav ul');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('active');});
+
+// --- MENU DATA (10 categories × 5 dishes each sample) ---
+const menuData = {
+    pizza:[
+        {name:"Margherita",price:12,img:"image9.jfif"},
+        {name:"Pepperoni",price:15,img:"image10.jpg"},
+        {name:"BBQ Chicken",price:16,img:"image11.jfif"},
+        {name:"Hawaiian",price:14,img:"image12.jpg"},
+        {name:"Veggie Supreme",price:13,img:"image13.jpg"}
+    ],
+    burger:[
+        {name:"Classic Beef",price:10,img:"image14.jfif"},
+        {name:"Cheese Blast",price:12,img:"image15.jpg"},
+        {name:"Zinger Burger",price:9,img:"image16.jfif"},
+        {name:"Veggie Burger",price:11,img:"image17.jfif"},
+        {name:"Double Beef",price:14,img:"image18.jfif"}
+    ],
+    pasta:[
+        {name:"Spaghetti Bolognese",price:14,img:"image19.jfif"},
+        {name:"Penne Alfredo",price:13,img:"image20.jfif"},
+        {name:"Lasagna",price:16,img:"image21.jpg"},
+        {name:"Fettuccine Carbonara",price:15,img:"image22.jfif"},
+        {name:"Mac & Cheese",price:12,img:"image23.jfif"}
+    ],
+    dessert:[
+        {name:"Chocolate Cake",price:8,img:"image24.jpg"},
+        {name:"Ice Cream Sundae",price:7,img:"image25.jfif"},
+        {name:"Cheesecake",price:9,img:"image26.jpg"},
+        {name:"Brownie",price:6,img:"image27.jfif"},
+        {name:"Tiramisu",price:10,img:"image28.jpg"}
+    ],
+    drinks:[
+        {name:"Coca Cola",price:3,img:"image29.jfif"},
+        {name:"Orange Juice",price:4,img:"image30.jfif"},
+        {name:"Lemonade",price:3,img:"image31.jfif"},
+        {name:"Iced Tea",price:4,img:"image32.jfif"},
+        {name:"Coffee",price:5,img:"image33.jfif"}
+    ],
+    salad:[
+        {name:"Greek Salad",price:7,img:"image34.jfif"},
+        {name:"Caesar Salad",price:8,img:"image35.jfif"},
+        {name:"Fruit Salad",price:6,img:"image36.jfif"},
+        {name:"Garden Salad",price:7,img:"image38.jfif"},
+        {name:"Avocado Salad",price:9,img:"image37.jfif"}
+    ],
+    seafood:[
+        {name:"Grilled Salmon",price:18,img:"image39.jfif"},
+        {name:"Shrimp Cocktail",price:15,img:"image40.jpg"},
+        {name:"Lobster Tail",price:25,img:"image41.jpg"},
+        {name:"Fish Tacos",price:14,img:"image42.jpg"},
+        {name:"Grilled Cod",price:16,img:"image43.jfif"}
+    ],
+    appetizer:[
+        {name:"Spring Rolls",price:5,img:"image44.jpg"},
+        {name:"Garlic Bread",price:4,img:"image45.jfif"},
+        {name:"Stuffed Mushrooms",price:6,img:"image46.jfif"},
+        {name:"Bruschetta",price:5,img:"image47.jfif"},
+        {name:"Cheese Sticks",price:4,img:"image48.jfif"}
+    ],
+    special:[
+        {name:"Chef Special Pizza",price:20,img:"image49.jfif"},
+        {name:"BBQ Ribs",price:22,img:"image50.jfif"},
+        {name:"Lobster Special",price:28,img:"image51.jfif"},
+        {name:"Seafood Platter",price:26,img:"image52.jfif"},
+        {name:"Veggie Delight",price:18,img:"image53.jfif"}
+    ],
+    combo:[
+        {name:"Pizza + Coke",price:18,img:"image54.jfif"},
+        {name:"Burger + Fries",price:15,img:"image55.jfif"},
+        {name:"Pasta + Juice",price:17,img:"image56.jpg"},
+        {name:"Dessert + Coffee",price:12,img:"image57.jpg"},
+        {name:"Salad + Drink",price:14,img:"image58.jfif"}
+    ]
+};
+
+// --- SHOW CATEGORY ---
+function showCategory(cat,btn){
+    document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const display = document.getElementById('menuDisplay');
+    display.innerHTML='';
+    const items = menuData[cat]||menuData['pizza'];
+    items.forEach(item=>{
+        display.innerHTML+=`
+        <div class="dish-card">
+            <img src="${item.img}" alt="${item.name}">
+            <h3>${item.name}</h3>
+            <p>$${item.price}</p>
+            <div class="quantity">
+                <button onclick="changeQty(this,-1)">-</button>
+                <span class="qty-val">1</span>
+                <button onclick="changeQty(this,1)">+</button>
+            </div>
+            <button class="add-cart" onclick="addToCart('${item.name}',${item.price},this)">Add to Cart</button>
+        </div>
+        `;
+    });
+}
+
+// --- QUANTITY CHANGE ---
+function changeQty(btn,delta){
+    let span = btn.parentElement.querySelector('.qty-val');
+    let count = parseInt(span.innerText)+delta;
+    if(count<1)count=1;
+    span.innerText=count;
+}
+
+// --- CART LOGIC ---
+let cart=[];
+function addToCart(name,price,btn){
+    let qty=parseInt(btn.parentElement.querySelector('.qty-val').innerText);
+    let existing=cart.find(i=>i.name===name);
+    if(existing){existing.qty+=qty;}else{cart.push({name,price,qty});}
+    updateCartUI();
+    document.getElementById('cartPanel').classList.add('open');
+}
+function updateCartUI(){
+    const container=document.getElementById('cartItems');
+    let total=0;
+    container.innerHTML='';
+    cart.forEach((item,index)=>{
+        total+=item.price*item.qty;
+        container.innerHTML+=`
+        <div style="display:flex;justify-content:space-between;margin-bottom:15px;border-bottom:1px solid #eee;padding-bottom:5px;">
+            <div>
+                <strong>${item.name}</strong><br>
+                $${item.price} x ${item.qty}
+            </div>
+            <button onclick="removeFromCart(${index})" style="background:none;border:none;color:red;cursor:pointer;">&times;</button>
+        </div>
+        `;
+    });
+    document.getElementById('cartTotal').innerText=total.toFixed(2);
+}
+function removeFromCart(index){cart.splice(index,1);updateCartUI();}
+function toggleCart(){document.getElementById('cartPanel').classList.toggle('open');}
+
+// Load default pizza
+window.onload=()=>{showCategory('pizza',document.querySelector('.categories button'));};
+</script>
+
+</body>
+</html>
